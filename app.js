@@ -68,9 +68,9 @@ if (orbitNums.length) {
     const first = current === -1;
     current = i;
     orbitNums.forEach((n, j) => n.classList.toggle("on", j === i));
-    if (window.gsap) orbitNums.forEach((n, j) =>
+    if (window.gsap && innerWidth >= 768) orbitNums.forEach((n, j) =>
       gsap.to(n.querySelector(".orbit-node-badge"), { scale: j === i ? 1.12 : 1, duration: 0.45, ease: "back.out(2)" }));
-    if (!window.gsap || first) { apply(i); return; }
+    if (!window.gsap || first || innerWidth < 768) { apply(i); return; }
     animating = true;
     const tl = gsap.timeline({ onComplete: () => { animating = false; } });
     tl.to([title, text], { y: -26, opacity: 0, duration: 0.32, stagger: 0.05, ease: "power2.in" })
@@ -102,7 +102,7 @@ if (orbitNums.length) {
         pin: innerWidth >= 768,
         pinSpacing: true,
         pinType: "fixed",
-        scrub: innerWidth < 768 ? 0.15 : 0.5,
+        scrub: innerWidth < 768 ? true : 0.5,
         anticipatePin: innerWidth < 768 ? 0 : 1,
         invalidateOnRefresh: true,
         onUpdate: self => {
@@ -219,7 +219,7 @@ document.body.appendChild(backTop);
 const heroImg = document.querySelector(".heroimg img");
 addEventListener("scroll", () => {
   const max = document.documentElement.scrollHeight - innerHeight;
-  progress.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + "%";
+  progress.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
   backTop.classList.toggle("show", scrollY > 700);
   if (heroImg && innerWidth > 767 && scrollY < innerHeight) heroImg.style.transform = `scale(1.08) translateY(${scrollY * 0.045}px)`;
 }, { passive: true });
