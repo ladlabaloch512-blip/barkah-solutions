@@ -44,10 +44,10 @@ document.querySelectorAll("[data-count]").forEach(el => cio.observe(el));
 
 /* Orbit services */
 const orbitData = [
-  { title: "Packaging Solutions", text: "Boxes, bags and labels that protect your product and carry your brand on every shelf.", feats: ["Custom boxes", "Shopping bags", "Labels and stickers"], img: "assets/hero-packaging.webp" },
-  { title: "Corporate Gifts", text: "Gift sets and branded items with your company logo, ready for clients, staff and events.", feats: ["Logo branding", "Gift boxes", "Event giveaways"], img: "assets/corporate-gifts.webp" },
-  { title: "Printing Services", text: "Brochures, flyers, cards and company stationery printed clean and delivered on time.", feats: ["Brochures and flyers", "Business cards", "Company profiles"], img: "assets/printing-press.webp" },
-  { title: "Complete Brand Supply", text: "One partner for packaging, gifts and printing, so your brand looks the same everywhere.", feats: ["One inquiry", "Matched colours", "Repeat orders"], img: "assets/print-materials.webp" }
+  { title: "Packaging Solutions", text: "Boxes, bags and labels with your brand on every shelf.", feats: ["Custom boxes", "Shopping bags", "Labels and stickers"], img: "assets/hero-packaging.webp" },
+  { title: "Corporate Gifts", text: "Branded gift sets for clients, staff and events.", feats: ["Logo branding", "Gift boxes", "Event giveaways"], img: "assets/corporate-gifts.webp" },
+  { title: "Printing Services", text: "Brochures, cards and stationery, printed clean.", feats: ["Brochures and flyers", "Business cards", "Company profiles"], img: "assets/printing-press.webp" },
+  { title: "Complete Brand Supply", text: "One partner, so your brand looks the same everywhere.", feats: ["One inquiry", "Matched colours", "Repeat orders"], img: "assets/print-materials.webp" }
 ];
 const orbitNums = document.querySelectorAll(".orbit-node");
 if (orbitNums.length) {
