@@ -651,3 +651,17 @@ body.menu-open .drawer a:nth-child(6){transition-delay:.3s}
   footer.site{padding-top:52px}
   .footbottom{padding:22px 0 128px;margin-top:6px}
 }
+
+/* Mobile native sticky orbital, no GSAP pin bounce (Snow 2026-12-24) */
+@media(max-width:767px){
+  #services{height:330dvh;padding:0}
+  #services .wrap{position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;justify-content:center;padding-top:76px;padding-bottom:20px}
+  .js .reveal{transform:none;transition:none}
+  .marquee .track{animation-duration:60s;transform:translate3d(0,0,0)}
+  @keyframes scroll{to{transform:translate3d(-50%,0,0)}}
+}
+@media(max-width:767px){
+  body{overflow-x:clip}
+  #services{overflow:visible}
+}
+@media(max-width:767px){#services .sec-head h2{font-size:26px}}

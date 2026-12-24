@@ -92,17 +92,16 @@ if (orbitNums.length) {
   if (window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
     ScrollTrigger.config({ ignoreMobileResize: true });
-    if (innerWidth < 768) ScrollTrigger.normalizeScroll(true);
     const badges = document.querySelectorAll(".orbit-node-badge");
     const orbitTl = gsap.timeline({
       defaults: { ease: "none" },
       scrollTrigger: {
         trigger: "#services",
         start: "top top",
-        end: () => "+=" + (innerWidth < 768 ? 1800 : 2600),
-        pin: true,
+        end: () => innerWidth < 768 ? "bottom bottom" : "+=2600",
+        pin: innerWidth >= 768,
         pinSpacing: true,
-        pinType: matchMedia("(max-width: 767px)").matches ? "transform" : "fixed",
+        pinType: "fixed",
         scrub: innerWidth < 768 ? 0.15 : 0.5,
         anticipatePin: innerWidth < 768 ? 0 : 1,
         invalidateOnRefresh: true,
