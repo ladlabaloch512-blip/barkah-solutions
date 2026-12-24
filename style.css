@@ -475,3 +475,47 @@ footer.site ul a:hover{color:#b9e34c}
   .orbit-center .feats span{font-size:11px;padding:5px 10px}
   #services .orbit-photo{margin-top:52px}
 }
+
+/* Bigger circle, section locked in place (Snow 2026-12-24) */
+#services{padding-top:96px;padding-bottom:56px}
+#services .sec-head h2{font-size:clamp(28px,3.2vw,40px)}
+.orbit-stage{width:min(640px,94vw,58vh);height:min(640px,94vw,58vh);margin-top:36px}
+.orbit-center{width:min(320px,62%)}
+.orbit-node,.orbit-node-badge{width:62px;height:62px}
+.orbit-node-badge{font-size:16px}
+#services .orbit-photo{width:min(480px,92%);margin-top:40px}
+#services .orbit-photo img{height:118px}
+@media(max-width:767px){
+  #services{padding-top:88px}
+  .orbit-stage{width:min(94vw,48vh);height:min(94vw,48vh);margin-top:30px}
+  .orbit-node,.orbit-node-badge{width:52px;height:52px}
+  #services .orbit-photo{margin-top:38px}
+  #services .orbit-photo img{height:112px}
+}
+
+/* Blank-section and circle-fit fix (Snow 2026-12-24) */
+.js .reveal{opacity:1}
+.orbit-stage{width:min(640px,94vw,calc(100vh - 258px));height:min(640px,94vw,calc(100vh - 258px));min-width:300px;min-height:300px}
+.orbit-center{width:min(310px,58%)}
+@media(max-height:840px){
+  #services .orbit-photo{display:none}
+  #services{padding-top:88px}
+  .orbit-stage{margin-top:26px}
+  .orbit-center h3{font-size:24px}
+  .orbit-center p{font-size:13.5px;margin-bottom:12px}
+  .orbit-center .feats{margin-bottom:14px}
+}
+@media(max-width:767px){
+  .orbit-stage{width:min(94vw,calc(100vh - 300px));height:min(94vw,calc(100vh - 300px))}
+  #services .orbit-photo{display:block}
+}
+@media(max-height:840px) and (min-width:768px){
+  #services{padding-top:84px}
+  #services .sec-head .lead{display:none}
+  #services .sec-head h2{font-size:32px}
+  .orbit-stage{width:min(640px,94vw,calc(100vh - 232px));height:min(640px,94vw,calc(100vh - 232px));margin-top:34px}
+  .orbit-center{width:min(290px,54%)}
+  .orbit-center h3{font-size:23px}
+  .orbit-center p{font-size:13px}
+  .orbit-node,.orbit-node-badge{width:56px;height:56px}
+}

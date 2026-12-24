@@ -99,8 +99,11 @@ if (orbitNums.length) {
         start: "top top",
         end: "+=2600",
         pin: true,
+        pinSpacing: true,
+        pinType: "fixed",
         scrub: 0.5,
         anticipatePin: 1,
+        invalidateOnRefresh: true,
         onUpdate: self => {
           const active = Math.min(3, Math.round(self.progress * 3));
           if (active !== current) show(active);
@@ -110,6 +113,7 @@ if (orbitNums.length) {
     orbitTl.to("#orbitRing", { rotation: -270, duration: 3 }, 0)
            .to(badges, { rotation: 270, duration: 3 }, 0);
     orbitTrigger = orbitTl.scrollTrigger;
+    addEventListener("load", () => ScrollTrigger.refresh());
   }
   orbitNums.forEach((n, i) => n.addEventListener("click", () => {
     if (orbitTrigger) {
@@ -238,18 +242,6 @@ if (window.gsap && window.ScrollTrigger) {
     gsap.fromTo(im, { scale: 1.12 }, {
       scale: 1, ease: "none",
       scrollTrigger: { trigger: im, start: "top bottom", end: "bottom top", scrub: 0.6 }
-    });
-  });
-  gsap.utils.toArray(".stat").forEach((el, i) => {
-    gsap.from(el, {
-      y: 46, opacity: 0, duration: 0.8, delay: i * 0.12, ease: "back.out(1.7)",
-      scrollTrigger: { trigger: el, start: "top 88%" }
-    });
-  });
-  gsap.utils.toArray(".cta").forEach(el => {
-    gsap.from(el, {
-      y: 60, scale: 0.97, opacity: 0.5, duration: 1, ease: "power3.out",
-      scrollTrigger: { trigger: el, start: "top 88%" }
     });
   });
   const heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
