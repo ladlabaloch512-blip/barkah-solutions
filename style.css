@@ -425,3 +425,20 @@ header.site{border-bottom:1px solid rgba(255,255,255,.06)}
   #services .orbit-photo{margin-top:34px}
   #services .orbit-photo img{height:140px}
 }
+
+/* Footer redesign round (client spec 2026-12-24) */
+.foot-logo .logo-mark{height:48px;width:auto}
+.foot-logo{font-size:26px}
+.foot-tag{font-size:12px;letter-spacing:.06em;color:rgba(255,255,255,.65);margin:12px 0 18px}
+footer.site ul{gap:11px}
+footer.site ul a,footer.site ul li{font-size:14px;color:rgba(255,255,255,.75);transition:color .25s}
+footer.site ul a:hover{color:#b9e34c}
+.foot-contact li,.foot-contact a{display:flex;align-items:center;gap:10px}
+.foot-contact svg{color:#a3e635;flex:0 0 16px}
+.footbottom{border-top:1px solid rgba(255,255,255,.08);padding:24px 190px 34px 0;margin-top:44px}
+.backtop{left:auto;right:24px;bottom:88px}
+@media(max-width:767px){
+  .footbottom{padding:24px 0 96px;flex-direction:column;gap:8px;text-align:center;align-items:center}
+  .backtop{right:24px;bottom:92px}
+}
+@media(max-width:767px){.footbottom{padding-bottom:176px}}
