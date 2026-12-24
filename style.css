@@ -564,3 +564,14 @@ footer.site ul a:hover{color:#b9e34c}
   .orbit-center{width:min(280px,66%)}
   .orbit-center .feats{flex-wrap:wrap}
 }
+
+/* Hero top space removed (Snow 2026-12-24) */
+.hero{padding:118px 0 56px}
+.heroimg img{height:clamp(400px,58vh,540px)}
+@media(max-height:840px) and (min-width:768px){
+  .hero{padding:104px 0 44px}
+  .hero h1{font-size:clamp(40px,4.6vw,58px)}
+  .heroimg img{height:clamp(340px,52vh,440px)}
+  .truststrip{margin-top:30px}
+}
+@media(max-width:767px){.hero{padding:104px 0 48px}}
