@@ -326,3 +326,35 @@ footer.site ul a:hover{color:var(--lime)}
 .orbit .centre{min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .orbit-photo img{will-change:transform,opacity}
 @media(max-width:640px){.orbit .num{margin:-24px 0 0 -24px!important}.orbit .centre{min-height:260px;padding:22px}}
+
+/* Pinned orbit stage: fits one screen while scrolling drives the circle */
+#services{padding:54px 0 70px;overflow:hidden}
+#services .sec-head{margin-bottom:8px}
+#services .sec-head h2{font-size:clamp(28px,3.4vw,42px)}
+#services .orbit{width:min(600px,92vw,54vh)}
+#services .orbit-photo{width:min(520px,92%);margin-top:-54px}
+#services .orbit-photo img{height:190px}
+#services .orbit .centre{min-height:250px}
+@media(max-width:640px){
+  #services{padding:44px 0 56px}
+  #services .lead{display:none}
+  #services .orbit{width:min(92vw,46vh)}
+  #services .orbit-photo img{height:150px}
+  #services .orbit .centre{min-height:220px}
+}
+
+/* Pinned stage fit fixes */
+#services{padding-top:104px}
+#services .sec-head .badge{display:none}
+@media(max-width:640px){
+  #services{padding-top:92px}
+  #services .sec-head h2{font-size:27px}
+  #services .orbit{width:min(84vw,42vh)}
+  #services .orbit .centre{min-height:200px;padding:14px}
+  #services .orbit .centre h3{font-size:25px;margin-bottom:8px}
+  #services .orbit .centre p{font-size:14.5px;margin-bottom:14px}
+  #services .orbit .feats{margin-bottom:16px}
+  #services .orbit .feats span{font-size:12px;padding:6px 12px}
+  #services .orbit-photo{margin-top:-34px}
+  #services .orbit-photo img{height:132px}
+}

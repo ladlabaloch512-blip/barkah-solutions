@@ -63,7 +63,8 @@ if (orbitNums.length) {
     img.alt = orbitData[i].title;
   };
   const show = i => {
-    if (i === current || animating) return;
+    if (i === current) return;
+    if (window.gsap) gsap.killTweensOf([title, text, img, ...feats.children]);
     const first = current === -1;
     current = i;
     orbitNums.forEach((n, j) => n.classList.toggle("on", j === i));
@@ -81,40 +82,52 @@ if (orbitNums.length) {
       .fromTo(img, { opacity: 0.15, scale: 1.14 }, { opacity: 1, scale: 1.02, duration: 0.9, ease: "power3.out" }, "-=0.7")
       .to(img, { scale: 1.09, duration: 3.4, ease: "sine.inOut" }, "-=0.2");
   };
-  const auto = () => { clearInterval(timer); timer = setInterval(() => show((current + 1) % 4), 4200); };
-  orbitNums.forEach((n, i) => n.addEventListener("click", () => { show(i); auto(); }));
-  show(0); auto();
+  show(0);
 
-  /* Numbers travel around the ring, GSAP ticker driven */
+  /* Pinned stage: screen stills, scrolling drives the circle.
+     Each quarter of scroll brings the next point to the top and highlights it. */
   const orbit = document.querySelector(".orbit");
-  let angle = -90, paused = false;
-  orbit.addEventListener("mouseenter", () => { paused = true; });
-  orbit.addEventListener("mouseleave", () => { paused = false; });
+  let angle = -90;
   const place = () => {
     const r = orbit.offsetWidth / 2;
     orbitNums.forEach((n, i) => {
       const a = (angle + i * 90) * Math.PI / 180;
       const active = i === current;
-      n.style.transform = `translate(${Math.cos(a) * r}px, ${Math.sin(a) * r}px) scale(${active ? 1.16 : 1})`;
+      n.style.transform = `translate(${Math.cos(a) * r}px, ${Math.sin(a) * r}px) scale(${active ? 1.22 : 1})`;
     });
+    const ring = orbit.querySelector(".ring");
+    if (ring) ring.style.transform = `rotate(${-angle - 90}deg)`;
   };
-  if (window.gsap) {
-    gsap.ticker.add((time, delta) => {
-      if (!paused && !document.hidden) angle += delta * 0.008; /* full turn in about 45 seconds */
-      place();
+  place();
+  addEventListener("resize", place);
+
+  let orbitTrigger = null;
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    orbitTrigger = ScrollTrigger.create({
+      trigger: "#services",
+      start: "top top",
+      end: "+=2600",
+      pin: true,
+      scrub: 0.5,
+      anticipatePin: 1,
+      onUpdate: self => {
+        const p = self.progress;
+        angle = -90 - p * 270;
+        const active = Math.min(3, Math.round(p * 3));
+        if (active !== current) show(active);
+        place();
+      }
     });
-    gsap.to(".orbit .ring", { rotation: 360, duration: 36, repeat: -1, ease: "none" });
-    if (window.ScrollTrigger) {
-      gsap.registerPlugin(ScrollTrigger);
-      gsap.from(".orbit-wrap", {
-        scale: 0.92, opacity: 0.4, duration: 1.1, ease: "power3.out",
-        scrollTrigger: { trigger: ".orbit-wrap", start: "top 82%" }
-      });
-    }
-  } else {
-    place();
-    addEventListener("resize", place);
   }
+  orbitNums.forEach((n, i) => n.addEventListener("click", () => {
+    if (orbitTrigger) {
+      const y = orbitTrigger.start + (orbitTrigger.end - orbitTrigger.start) * (i / 3);
+      scrollTo({ top: y, behavior: "smooth" });
+    } else {
+      show(i); angle = -90 - i * 90; place();
+    }
+  }));
 }
 
 /* Testimonial slider */
