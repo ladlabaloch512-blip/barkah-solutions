@@ -53,19 +53,68 @@ const orbitNums = document.querySelectorAll(".orbit .num");
 if (orbitNums.length) {
   const title = document.getElementById("orbitTitle"), text = document.getElementById("orbitText"),
         feats = document.getElementById("orbitFeats"), img = document.getElementById("orbitImg");
-  let current = 0, timer;
-  const show = i => {
-    current = i;
-    orbitNums.forEach((n, j) => n.classList.toggle("on", j === i));
+  let current = -1, timer, animating = false;
+  const centre = document.querySelector(".orbit .centre");
+  const apply = i => {
     title.textContent = orbitData[i].title;
     text.textContent = orbitData[i].text;
     feats.innerHTML = orbitData[i].feats.map(f => `<span>${f}</span>`).join("");
     img.src = orbitData[i].img;
     img.alt = orbitData[i].title;
   };
-  const auto = () => { clearInterval(timer); timer = setInterval(() => show((current + 1) % 4), 5000); };
+  const show = i => {
+    if (i === current || animating) return;
+    const first = current === -1;
+    current = i;
+    orbitNums.forEach((n, j) => n.classList.toggle("on", j === i));
+    if (!window.gsap || first) { apply(i); return; }
+    animating = true;
+    const tl = gsap.timeline({ onComplete: () => { animating = false; } });
+    tl.to([title, text], { y: -26, opacity: 0, duration: 0.32, stagger: 0.05, ease: "power2.in" })
+      .to(feats.children, { y: -16, opacity: 0, scale: 0.85, duration: 0.25, stagger: 0.04, ease: "power2.in" }, 0)
+      .to(img, { opacity: 0.15, scale: 1.14, duration: 0.35, ease: "power2.in" }, 0)
+      .add(() => apply(i))
+      .fromTo(title, { y: 44, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, ease: "back.out(1.6)" })
+      .fromTo(text, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, "-=0.45")
+      .fromTo(feats.children, { y: 24, opacity: 0, scale: 0.8 },
+        { y: 0, opacity: 1, scale: 1, duration: 0.5, stagger: 0.09, ease: "back.out(2.2)" }, "-=0.35")
+      .fromTo(img, { opacity: 0.15, scale: 1.14 }, { opacity: 1, scale: 1.02, duration: 0.9, ease: "power3.out" }, "-=0.7")
+      .to(img, { scale: 1.09, duration: 3.4, ease: "sine.inOut" }, "-=0.2");
+  };
+  const auto = () => { clearInterval(timer); timer = setInterval(() => show((current + 1) % 4), 4200); };
   orbitNums.forEach((n, i) => n.addEventListener("click", () => { show(i); auto(); }));
   show(0); auto();
+
+  /* Numbers travel around the ring, GSAP ticker driven */
+  const orbit = document.querySelector(".orbit");
+  let angle = -90, paused = false;
+  orbit.addEventListener("mouseenter", () => { paused = true; });
+  orbit.addEventListener("mouseleave", () => { paused = false; });
+  const place = () => {
+    const r = orbit.offsetWidth / 2;
+    orbitNums.forEach((n, i) => {
+      const a = (angle + i * 90) * Math.PI / 180;
+      const active = i === current;
+      n.style.transform = `translate(${Math.cos(a) * r}px, ${Math.sin(a) * r}px) scale(${active ? 1.16 : 1})`;
+    });
+  };
+  if (window.gsap) {
+    gsap.ticker.add((time, delta) => {
+      if (!paused && !document.hidden) angle += delta * 0.008; /* full turn in about 45 seconds */
+      place();
+    });
+    gsap.to(".orbit .ring", { rotation: 360, duration: 36, repeat: -1, ease: "none" });
+    if (window.ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.from(".orbit-wrap", {
+        scale: 0.92, opacity: 0.4, duration: 1.1, ease: "power3.out",
+        scrollTrigger: { trigger: ".orbit-wrap", start: "top 82%" }
+      });
+    }
+  } else {
+    place();
+    addEventListener("resize", place);
+  }
 }
 
 /* Testimonial slider */
@@ -176,4 +225,30 @@ if (matchMedia("(hover:hover)").matches) {
     });
     el.addEventListener("mouseleave", () => { el.style.transform = ""; });
   });
+}
+
+/* GSAP scroll motion across the site */
+if (window.gsap && window.ScrollTrigger) {
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.utils.toArray(".photo img, .catcard img, .prod img").forEach(im => {
+    gsap.fromTo(im, { scale: 1.12 }, {
+      scale: 1, ease: "none",
+      scrollTrigger: { trigger: im, start: "top bottom", end: "bottom top", scrub: 0.6 }
+    });
+  });
+  gsap.utils.toArray(".stat").forEach((el, i) => {
+    gsap.from(el, {
+      y: 46, opacity: 0, duration: 0.8, delay: i * 0.12, ease: "back.out(1.7)",
+      scrollTrigger: { trigger: el, start: "top 88%" }
+    });
+  });
+  gsap.utils.toArray(".cta").forEach(el => {
+    gsap.from(el, {
+      y: 60, scale: 0.97, opacity: 0.5, duration: 1, ease: "power3.out",
+      scrollTrigger: { trigger: el, start: "top 88%" }
+    });
+  });
+  const heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
+  heroTl.from(".heroimg", { x: 70, opacity: 0, duration: 1.1 }, 0.25)
+        .from(".heroimg .tag", { y: 34, opacity: 0, duration: 0.7, ease: "back.out(2)" }, 0.85);
 }
