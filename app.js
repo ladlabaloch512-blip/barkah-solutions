@@ -92,6 +92,7 @@ if (orbitNums.length) {
   if (window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
     ScrollTrigger.config({ ignoreMobileResize: true });
+    if (innerWidth < 768) ScrollTrigger.normalizeScroll(true);
     const badges = document.querySelectorAll(".orbit-node-badge");
     const orbitTl = gsap.timeline({
       defaults: { ease: "none" },
@@ -102,8 +103,8 @@ if (orbitNums.length) {
         pin: true,
         pinSpacing: true,
         pinType: matchMedia("(max-width: 767px)").matches ? "transform" : "fixed",
-        scrub: 0.5,
-        anticipatePin: 1,
+        scrub: innerWidth < 768 ? 0.15 : 0.5,
+        anticipatePin: innerWidth < 768 ? 0 : 1,
         invalidateOnRefresh: true,
         onUpdate: self => {
           const active = Math.min(3, Math.round(self.progress * 3));
@@ -221,7 +222,7 @@ addEventListener("scroll", () => {
   const max = document.documentElement.scrollHeight - innerHeight;
   progress.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + "%";
   backTop.classList.toggle("show", scrollY > 700);
-  if (heroImg && scrollY < innerHeight) heroImg.style.transform = `scale(1.08) translateY(${scrollY * 0.045}px)`;
+  if (heroImg && innerWidth > 767 && scrollY < innerHeight) heroImg.style.transform = `scale(1.08) translateY(${scrollY * 0.045}px)`;
 }, { passive: true });
 
 if (matchMedia("(hover:hover)").matches) {
@@ -245,7 +246,4 @@ if (window.gsap && window.ScrollTrigger) {
       scrollTrigger: { trigger: im, start: "top bottom", end: "bottom top", scrub: 0.6 }
     });
   });
-  const heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
-  heroTl.from(".heroimg", { x: 70, opacity: 0, duration: 1.1 }, 0.25)
-        .from(".heroimg .tag", { y: 34, opacity: 0, duration: 0.7, ease: "back.out(2)" }, 0.85);
 }
