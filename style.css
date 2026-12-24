@@ -398,3 +398,30 @@ header.site{border-bottom:1px solid rgba(255,255,255,.06)}
   .wa-float .wa-text{display:none}
 }
 .truststrip span{white-space:nowrap;padding:2px 16px}
+
+/* Orbital safe-zone fix (client spec 2026-12-24) */
+#services{overflow-x:clip}
+#services .sec-head{margin-bottom:0}
+.orbit-wrap{margin-top:44px;overflow:visible}
+#services .orbit{width:min(520px,92vw,47vh);overflow:visible}
+#services .orbit .ring{inset:15.5%}
+#services .orbit .num{transform-origin:center center}
+#services .orbit .num.on{box-shadow:0 0 0 6px rgba(185,227,76,.2),0 12px 28px rgba(0,0,0,.3)}
+#services .orbit .centre{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:min(300px,72%);max-width:300px;min-height:0;padding:0;text-align:center}
+#services .orbit .centre h3{font-size:27px;line-height:1.15;margin-bottom:10px}
+#services .orbit .centre p{font-size:14px;line-height:1.55;margin-bottom:16px}
+#services .orbit .feats{gap:7px;margin-bottom:18px}
+#services .orbit .feats span{font-size:12px;padding:6px 12px}
+#services .orbit .centre .btn{min-height:46px;padding:11px 24px;font-size:14px}
+#services .orbit-photo{margin-top:44px}
+#services .orbit-photo img{height:150px}
+@media(max-width:767px){
+  .orbit-wrap{margin-top:30px}
+  #services .orbit{width:100%;aspect-ratio:auto;border:0;display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+  #services .orbit .ring{display:none}
+  #services .orbit .num{position:static;margin:0!important;transform:none!important;width:52px;height:52px}
+  #services .orbit .centre{position:static;transform:none;order:5;flex-basis:100%;width:100%;max-width:340px;margin-top:10px}
+  #services .orbit-photo{margin-top:34px}
+  #services .orbit-photo img{height:140px}
+}

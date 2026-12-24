@@ -89,11 +89,12 @@ if (orbitNums.length) {
   const orbit = document.querySelector(".orbit");
   let angle = -90;
   const place = () => {
+    if (innerWidth < 768) { orbitNums.forEach(n => { n.style.transform = ""; }); return; }
     const r = orbit.offsetWidth / 2;
     orbitNums.forEach((n, i) => {
       const a = (angle + i * 90) * Math.PI / 180;
       const active = i === current;
-      n.style.transform = `translate(${Math.cos(a) * r}px, ${Math.sin(a) * r}px) scale(${active ? 1.22 : 1})`;
+      n.style.transform = `translate(${Math.cos(a) * r}px, ${Math.sin(a) * r}px) scale(${active ? 1.1 : 1})`;
     });
     const ring = orbit.querySelector(".ring");
     if (ring) ring.style.transform = `rotate(${-angle - 90}deg)`;
