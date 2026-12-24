@@ -631,3 +631,23 @@ footer.site ul a:hover{color:#b9e34c}
   img{content-visibility:auto}
 }
 @media(max-width:767px){html{scroll-behavior:auto}}
+
+/* Mobile footer two columns and smooth burger menu (Snow 2026-12-24) */
+.drawer{display:block;max-height:0;opacity:0;overflow:hidden;padding:0;transform:translateY(-8px);
+  transition:max-height .45s cubic-bezier(.22,.8,.24,1),opacity .35s ease,transform .45s cubic-bezier(.22,.8,.24,1)}
+body.menu-open .drawer{max-height:420px;opacity:1;transform:none;padding:10px 0 22px}
+.drawer a{opacity:0;transform:translateX(-14px);transition:opacity .35s ease,transform .35s ease}
+body.menu-open .drawer a{opacity:1;transform:none}
+body.menu-open .drawer a:nth-child(1){transition-delay:.05s}
+body.menu-open .drawer a:nth-child(2){transition-delay:.1s}
+body.menu-open .drawer a:nth-child(3){transition-delay:.15s}
+body.menu-open .drawer a:nth-child(4){transition-delay:.2s}
+body.menu-open .drawer a:nth-child(5){transition-delay:.25s}
+body.menu-open .drawer a:nth-child(6){transition-delay:.3s}
+@media(max-width:767px){
+  .footgrid{grid-template-columns:1fr 1fr;gap:34px 24px;padding-bottom:36px}
+  .footgrid>div:first-child{grid-column:1/-1}
+  .footgrid>div:last-child{grid-column:1/-1}
+  footer.site{padding-top:52px}
+  .footbottom{padding:22px 0 128px;margin-top:6px}
+}
