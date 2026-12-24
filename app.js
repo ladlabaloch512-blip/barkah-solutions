@@ -49,7 +49,7 @@ const orbitData = [
   { title: "Printing Services", text: "Brochures, flyers, cards and company stationery printed clean and delivered on time.", feats: ["Brochures and flyers", "Business cards", "Company profiles"], img: "assets/printing-press.webp" },
   { title: "Complete Brand Supply", text: "One partner for packaging, gifts and printing, so your brand looks the same everywhere.", feats: ["One inquiry", "Matched colours", "Repeat orders"], img: "assets/print-materials.webp" }
 ];
-const orbitNums = document.querySelectorAll(".orbit .num");
+const orbitNums = document.querySelectorAll(".orbit-node");
 if (orbitNums.length) {
   const title = document.getElementById("orbitTitle"), text = document.getElementById("orbitText"),
         feats = document.getElementById("orbitFeats"), img = document.getElementById("orbitImg");
@@ -68,6 +68,8 @@ if (orbitNums.length) {
     const first = current === -1;
     current = i;
     orbitNums.forEach((n, j) => n.classList.toggle("on", j === i));
+    if (window.gsap) orbitNums.forEach((n, j) =>
+      gsap.to(n.querySelector(".orbit-node-badge"), { scale: j === i ? 1.12 : 1, duration: 0.45, ease: "back.out(2)" }));
     if (!window.gsap || first) { apply(i); return; }
     animating = true;
     const tl = gsap.timeline({ onComplete: () => { animating = false; } });
@@ -84,49 +86,37 @@ if (orbitNums.length) {
   };
   show(0);
 
-  /* Pinned stage: screen stills, scrolling drives the circle.
-     Each quarter of scroll brings the next point to the top and highlights it. */
-  const orbit = document.querySelector(".orbit");
-  let angle = -90;
-  const place = () => {
-    if (innerWidth < 768) { orbitNums.forEach(n => { n.style.transform = ""; }); return; }
-    const r = orbit.offsetWidth / 2;
-    orbitNums.forEach((n, i) => {
-      const a = (angle + i * 90) * Math.PI / 180;
-      const active = i === current;
-      n.style.transform = `translate(${Math.cos(a) * r}px, ${Math.sin(a) * r}px) scale(${active ? 1.1 : 1})`;
-    });
-    const ring = orbit.querySelector(".ring");
-    if (ring) ring.style.transform = `rotate(${-angle - 90}deg)`;
-  };
-  place();
-  addEventListener("resize", place);
-
+  /* Bulletproof orbital: ring rotates, badges counter-rotate, centre stays still.
+     Screen pins while scrolling; each third of scroll brings the next node to the top. */
   let orbitTrigger = null;
   if (window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
-    orbitTrigger = ScrollTrigger.create({
-      trigger: "#services",
-      start: "top top",
-      end: "+=2600",
-      pin: true,
-      scrub: 0.5,
-      anticipatePin: 1,
-      onUpdate: self => {
-        const p = self.progress;
-        angle = -90 - p * 270;
-        const active = Math.min(3, Math.round(p * 3));
-        if (active !== current) show(active);
-        place();
+    const badges = document.querySelectorAll(".orbit-node-badge");
+    const orbitTl = gsap.timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: {
+        trigger: "#services",
+        start: "top top",
+        end: "+=2600",
+        pin: true,
+        scrub: 0.5,
+        anticipatePin: 1,
+        onUpdate: self => {
+          const active = Math.min(3, Math.round(self.progress * 3));
+          if (active !== current) show(active);
+        }
       }
     });
+    orbitTl.to("#orbitRing", { rotation: -270, duration: 3 }, 0)
+           .to(badges, { rotation: 270, duration: 3 }, 0);
+    orbitTrigger = orbitTl.scrollTrigger;
   }
   orbitNums.forEach((n, i) => n.addEventListener("click", () => {
     if (orbitTrigger) {
       const y = orbitTrigger.start + (orbitTrigger.end - orbitTrigger.start) * (i / 3);
       scrollTo({ top: y, behavior: "smooth" });
     } else {
-      show(i); angle = -90 - i * 90; place();
+      show(i);
     }
   }));
 }

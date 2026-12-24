@@ -442,3 +442,36 @@ footer.site ul a:hover{color:#b9e34c}
   .backtop{right:24px;bottom:92px}
 }
 @media(max-width:767px){.footbottom{padding-bottom:176px}}
+
+/* Bulletproof GSAP orbital structure (client spec 2026-12-24) */
+.orbit-stage{position:relative;width:min(520px,92vw,47vh);height:min(520px,92vw,47vh);margin:48px auto 0}
+.orbit-stage::before{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.22);border-radius:50%}
+.orbit-inner-ring{position:absolute;top:50%;left:50%;width:65%;height:65%;transform:translate(-50%,-50%);
+  border:1px dashed rgba(185,227,76,.35);border-radius:50%}
+.orbit-ring{position:absolute;inset:0;border-radius:50%;z-index:5}
+.orbit-node{position:absolute;width:56px;height:56px;padding:0;border:0;background:transparent;cursor:pointer;z-index:6}
+.orbit-node.n1{top:0;left:50%;transform:translate(-50%,-50%)}
+.orbit-node.n2{top:50%;right:0;transform:translate(50%,-50%)}
+.orbit-node.n3{bottom:0;left:50%;transform:translate(-50%,50%)}
+.orbit-node.n4{top:50%;left:0;transform:translate(-50%,-50%)}
+.orbit-node-badge{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;
+  border:1.5px solid rgba(185,227,76,.65);background:#0a3527;color:#fff;font-weight:700;font-size:15px;
+  font-family:"Plus Jakarta Sans",sans-serif;transition:background .3s,color .3s,box-shadow .3s;will-change:transform}
+.orbit-node.on .orbit-node-badge{background:#b9e34c;color:#07271d;box-shadow:0 0 0 7px rgba(185,227,76,.2),0 14px 30px rgba(0,0,0,.32)}
+.orbit-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(290px,64%);
+  text-align:center;z-index:10}
+.orbit-center h3{font-size:27px;line-height:1.15;color:#fff;margin-bottom:10px}
+.orbit-center p{font-size:14px;line-height:1.55;color:#cfe4d2;margin-bottom:16px}
+.orbit-center .feats{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-bottom:18px}
+.orbit-center .feats span{font-size:12px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.09);color:#e8f3e4}
+.orbit-center .btn{min-height:46px;padding:11px 24px;font-size:14px}
+#services .orbit-photo{margin-top:64px}
+@media(max-width:767px){
+  .orbit-stage{width:min(92vw,44vh);height:min(92vw,44vh);margin-top:40px}
+  .orbit-node,.orbit-node-badge{width:48px;height:48px}
+  .orbit-center h3{font-size:22px}
+  .orbit-center p{font-size:13px;margin-bottom:12px}
+  .orbit-center .feats{margin-bottom:14px}
+  .orbit-center .feats span{font-size:11px;padding:5px 10px}
+  #services .orbit-photo{margin-top:52px}
+}

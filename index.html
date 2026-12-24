@@ -6,7 +6,7 @@
 <title>Barkah Solutions | Packaging, Corporate Gifts and Printing</title>
 <meta name="description" content="Barkah Solutions helps companies with custom packaging, corporate gifts with your logo, and printing services. Everything your brand needs, from one partner.">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 </head>
 <body>
@@ -140,14 +140,16 @@
       <h2>Three services, one brand standard</h2>
       <p class="lead" style="color:#cfe4d2">Keep scrolling. Three services, then the complete brand supply.</p>
     </div>
-    <div class="orbit-wrap reveal">
-      <div class="orbit">
-        <div class="ring"></div>
-        <button class="num on" data-i="0" aria-label="Packaging solutions">01</button>
-        <button class="num" data-i="1" aria-label="Corporate gifts">02</button>
-        <button class="num" data-i="2" aria-label="Printing services">03</button>
-        <button class="num" data-i="3" aria-label="Complete brand supply">04</button>
-        <div class="centre">
+    <div class="orbit-wrap">
+      <div class="orbit-stage" id="orbitStage">
+        <div class="orbit-inner-ring"></div>
+        <div class="orbit-ring" id="orbitRing">
+          <button class="orbit-node n1" data-i="0" aria-label="Packaging solutions"><span class="orbit-node-badge">01</span></button>
+          <button class="orbit-node n2" data-i="1" aria-label="Corporate gifts"><span class="orbit-node-badge">02</span></button>
+          <button class="orbit-node n3" data-i="2" aria-label="Printing services"><span class="orbit-node-badge">03</span></button>
+          <button class="orbit-node n4" data-i="3" aria-label="Complete brand supply"><span class="orbit-node-badge">04</span></button>
+        </div>
+        <div class="orbit-center">
           <h3 id="orbitTitle">Packaging Solutions</h3>
           <p id="orbitText"></p>
           <div class="feats" id="orbitFeats"></div>
@@ -316,6 +318,6 @@
 
 <script src="assets/gsap.min.js"></script>
 <script src="assets/ScrollTrigger.min.js"></script>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
