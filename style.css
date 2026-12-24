@@ -575,3 +575,12 @@ footer.site ul a:hover{color:#b9e34c}
   .truststrip{margin-top:30px}
 }
 @media(max-width:767px){.hero{padding:104px 0 48px}}
+
+/* Circle up, full section visible (Snow 2026-12-24) */
+#services{padding-top:86px}
+.orbit-stage{margin-top:46px}
+@media(max-height:840px) and (min-width:768px){
+  #services{padding-top:84px}
+  #services .sec-head h2{font-size:34px}
+  .orbit-stage{width:min(680px,94vw,calc(100vh - 216px));height:min(680px,94vw,calc(100vh - 216px));margin-top:42px}
+}
