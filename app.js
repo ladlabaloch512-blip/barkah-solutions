@@ -44,9 +44,9 @@ document.querySelectorAll("[data-count]").forEach(el => cio.observe(el));
 
 /* Orbit services */
 const orbitData = [
-  { title: "Packaging Solutions", text: "Boxes, bags and labels with your brand on every shelf.", feats: ["Custom boxes", "Shopping bags", "Labels and stickers"], img: "assets/hero-packaging.webp" },
-  { title: "Corporate Gifts", text: "Branded gift sets for clients, staff and events.", feats: ["Logo branding", "Gift boxes", "Event giveaways"], img: "assets/corporate-gifts.webp" },
-  { title: "Printing Services", text: "Brochures, cards and stationery, printed clean.", feats: ["Brochures and flyers", "Business cards", "Company profiles"], img: "assets/printing-press.webp" },
+  { title: "Packaging Solutions", text: "Boxes, bags and labels with your brand on every shelf.", feats: ["Custom boxes", "Shopping bags", "Labels"], img: "assets/hero-packaging.webp" },
+  { title: "Corporate Gifts", text: "Branded gift sets for clients, staff and events.", feats: ["Logo branding", "Gift boxes", "Giveaways"], img: "assets/corporate-gifts.webp" },
+  { title: "Printing Services", text: "Brochures, cards and stationery, printed clean.", feats: ["Brochures", "Business cards", "Profiles"], img: "assets/printing-press.webp" },
   { title: "Complete Brand Supply", text: "One partner, so your brand looks the same everywhere.", feats: ["One inquiry", "Matched colours", "Repeat orders"], img: "assets/print-materials.webp" }
 ];
 const orbitNums = document.querySelectorAll(".orbit-node");
@@ -91,16 +91,17 @@ if (orbitNums.length) {
   let orbitTrigger = null;
   if (window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
     const badges = document.querySelectorAll(".orbit-node-badge");
     const orbitTl = gsap.timeline({
       defaults: { ease: "none" },
       scrollTrigger: {
         trigger: "#services",
         start: "top top",
-        end: "+=2600",
+        end: () => "+=" + (innerWidth < 768 ? 1800 : 2600),
         pin: true,
         pinSpacing: true,
-        pinType: "fixed",
+        pinType: matchMedia("(max-width: 767px)").matches ? "transform" : "fixed",
         scrub: 0.5,
         anticipatePin: 1,
         invalidateOnRefresh: true,

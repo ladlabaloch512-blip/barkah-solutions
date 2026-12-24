@@ -584,3 +584,17 @@ footer.site ul a:hover{color:#b9e34c}
   #services .sec-head h2{font-size:34px}
   .orbit-stage{width:min(680px,94vw,calc(100vh - 216px));height:min(680px,94vw,calc(100vh - 216px));margin-top:42px}
 }
+
+/* Mobile orbital fit, no empty gap (Snow 2026-12-24) */
+@media(max-width:767px){
+  #services{padding-top:82px;padding-bottom:44px;min-height:0}
+  #services .sec-head h2{font-size:28px}
+  #services .orbit-photo{display:none}
+  .orbit-stage{width:min(92vw,calc(100dvh - 232px));height:min(92vw,calc(100dvh - 232px));min-width:272px;min-height:272px;margin-top:42px}
+  .orbit-center{width:min(250px,68%)}
+  .orbit-center h3{font-size:20px;margin-bottom:8px}
+  .orbit-center p{font-size:12.5px;margin-bottom:12px}
+  .orbit-center .feats{flex-direction:row;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+  .orbit-center .feats span{font-size:10.5px;padding:5px 9px}
+  .orbit-center .btn{min-height:40px;padding:9px 18px;font-size:13px}
+}
