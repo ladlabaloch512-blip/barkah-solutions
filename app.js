@@ -1,7 +1,7 @@
 /* Barkah Solutions preview. Editable settings: change these values in one place.
    In the final WordPress build these become admin settings, never hardcoded. */
 const SITE_SETTINGS = {
-  whatsappNumber: "", /* client WhatsApp order number goes here, digits with country code */
+  whatsappNumber: "923114859555", /* client WhatsApp order number goes here, digits with country code */
   email: "info@barkahsolutions.com",
   company: "Barkah Solutions"
 };
@@ -196,7 +196,7 @@ document.querySelectorAll("form.inquiry").forEach(form => {
 const waFloat = document.querySelector(".wa-float");
 if (waFloat) {
   if (SITE_SETTINGS.whatsappNumber) {
-    waFloat.href = `https://wa.me/${SITE_SETTINGS.whatsappNumber}?text=${encodeURIComponent("Hello Barkah Solutions, I want to ask about an order.")}`;
+    waFloat.href = `https://wa.me/${SITE_SETTINGS.whatsappNumber}?text=${encodeURIComponent("Hello Barkah Solutions, I would like to ask about packaging, gifts or printing for my business. Please share details.")}`;
     waFloat.target = "_blank"; waFloat.rel = "noopener";
   } else {
     waFloat.href = "contact.html";
@@ -246,3 +246,26 @@ if (window.gsap && window.ScrollTrigger) {
     });
   });
 }
+
+/* Hero banner auto-rotate */
+(function () {
+  const box = document.getElementById("heroRotator");
+  if (!box) return;
+  const slides = box.querySelectorAll(".hero-slide");
+  const dots = box.querySelectorAll(".hero-dots button");
+  if (slides.length < 2) return;
+  let i = 0, timer = null;
+  const show = n => {
+    i = (n + slides.length) % slides.length;
+    slides.forEach((s, j) => s.classList.toggle("on", j === i));
+    dots.forEach((d, j) => d.classList.toggle("on", j === i));
+  };
+  const start = () => { stop(); timer = setInterval(() => show(i + 1), 4000); };
+  const stop = () => { if (timer) clearInterval(timer); timer = null; };
+  dots.forEach((d, j) => d.addEventListener("click", () => { show(j); start(); }));
+  box.addEventListener("mouseenter", stop);
+  box.addEventListener("mouseleave", start);
+  box.addEventListener("touchstart", stop, { passive: true });
+  box.addEventListener("touchend", start, { passive: true });
+  start();
+})();
